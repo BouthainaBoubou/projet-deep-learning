@@ -30,8 +30,7 @@ projet_deeplearning/
 └── README.md
 ```
 
-> _[CAPTURE 1 — insérer ici une capture de l'arborescence du projet dans VS Code]_
-
+![Arborescence](report/images/capture1_arborescence.png)
 ---
 
 ## 2. Installation
@@ -56,7 +55,7 @@ Vérification du GPU :
 python -c "import torch; print(torch.__version__); print('GPU:', torch.cuda.is_available())"
 ```
 
-> _[CAPTURE 2 — insérer ici la sortie montrant `+cu121` et `GPU: True`]_
+
 
 ---
 
@@ -81,7 +80,7 @@ Chaque partie suit la même démarche scientifique : étude théorique, impléme
 | Recall (fraudes) | ≈ 0.99 |
 | F1-score | ≈ 0.99 |
 
-> _[CAPTURE 3 — insérer la matrice de confusion + le rapport de classification de la Partie I]_
+![Métriques MLP](report/images/capture3_mlp_metrics.png)
 
 ### Question de synthèse — Partie I
 
@@ -108,9 +107,9 @@ Les opérations fondamentales (corrélation croisée 2D, max-pooling, average-po
 
 Le contraste 89 % / 13 % illustre qu'un CNN ne généralise qu'au type de données vu à l'entraînement.
 
-> _[CAPTURE 4 — insérer la figure des 10 prédictions Fashion-MNIST (predictions_cnn.png)]_
+![Prédictions CNN](report/images/capture4_cnn_predictions.png)
 
-> _[CAPTURE 5 — insérer la comparaison MLP vs CNN sur le même dataset d'images]_
+![MLP vs CNN](report/images/capture5_mlp_vs_cnn.png)
 
 ### Question de synthèse — Partie II
 
@@ -138,9 +137,9 @@ Comparaison des trois cellules récurrentes, démonstration de la rétropropagat
 
 **Modèle final (Seq2Seq GRU) :** Perplexité ≈ 25, BLEU (beam k=3) ≈ 0.14.
 
-> _[CAPTURE 6 — insérer le tableau comparatif RNN/LSTM/GRU et la courbe d'entraînement]_
+![Comparaison RNN](report/images/capture6_comparaison_rnn.png)
 
-> _[CAPTURE 7 — insérer quelques exemples de traduction (glouton vs beam search)]_
+![Traductions](report/images/capture7_traductions.png)
 
 ### Question de synthèse — Partie III
 
@@ -174,7 +173,7 @@ Ainsi, un même paradigme se décline différemment parce que la géométrie (pl
 
 L'application `app/app.py` réunit les trois modèles dans une interface à trois onglets. Voir la section 9 pour les commandes et la section 10 pour les scénarios de test.
 
-> _[CAPTURE 8 — insérer une capture de l'application Streamlit (les 3 onglets)]_
+![App Streamlit](report/images/capture8_app.png)
 
 ---
 

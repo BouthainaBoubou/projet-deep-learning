@@ -1,0 +1,19 @@
+# ============================================
+#  Projet Deep Learning EMSI - dependances
+#  Python 3.12  |  GPU NVIDIA (CUDA 12.1)
+# ============================================
+# NB : PyTorch n'est PAS liste ici volontairement.
+# Il s'installe SEPAREMENT avec l'index CUDA (voir README, section Installation) :
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+# Le mettre ici installerait par erreur la version CPU.
+
+pandas
+numpy
+scikit-learn
+imbalanced-learn
+joblib
+matplotlib
+jupyter
+ipykernel
+streamlit
+pillow

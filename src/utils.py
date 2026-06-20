@@ -61,18 +61,42 @@ def charger_cnn():
 
 
 def preparer_image(pil_image):
-    """Convertit une image PIL quelconque en tenseur 1x1x28x28
-    avec le MÊME pré-traitement que l'entraînement
-    (niveaux de gris, 28x28, normalisation (0.5,)(0.5,))."""
+    """Prépare une image de vêtement -> tenseur 1x1x28x28 au format
+    Fashion-MNIST (fond noir, vêtement clair). Gère photos et échantillons."""
     from torchvision import transforms
+    from PIL import ImageOps
+    import numpy as np
+
+    img = pil_image.convert("L")
+    arr0 = np.array(img).astype(int)
+
+    # Détecter le fond (médiane des bords)
+    bords = np.concatenate([arr0[0, :], arr0[-1, :], arr0[:, 0], arr0[:, -1]])
+    fond = np.median(bords)
+    mask = np.abs(arr0 - fond) > 30
+
+    # Rogner UNIQUEMENT si la marge est grande (vraie photo),
+    # pas si l'objet remplit déjà l'image (échantillon Fashion-MNIST)
+    if mask.any():
+        ys, xs = np.where(mask)
+        h, w = arr0.shape
+        boite = (ys.max() - ys.min()) * (xs.max() - xs.min())
+        if boite < 0.7 * h * w:
+            img = img.crop((xs.min(), ys.min(), xs.max() + 1, ys.max() + 1))
+
+    img = img.resize((28, 28))
+
+    # Inverser si le fond est clair (Fashion-MNIST = fond noir)
+    arr = np.array(img)
+    b2 = np.concatenate([arr[0, :], arr[-1, :], arr[:, 0], arr[:, -1]])
+    if np.median(b2) > 127:
+        img = ImageOps.invert(img)
+
     transform = transforms.Compose([
-        transforms.Grayscale(num_output_channels=1),
-        transforms.Resize((28, 28)),
         transforms.ToTensor(),
         transforms.Normalize((0.5,), (0.5,)),
     ])
-    return transform(pil_image).unsqueeze(0).to(DEVICE)
-
+    return transform(img).unsqueeze(0).to(DEVICE)
 
 def classer_image(model, pil_image):
     """Retourne (classe_predite, confiance, toutes_les_probas)."""
